@@ -4,7 +4,7 @@
 
 **[Read the paper (PDF)](A383592.pdf)** · [Typst source](A383592.typ) · [中文完整证明](Proof.zh.md) · [Lean theorem for integers](Arithmetic.lean) · [Verification log](Verification.txt) · [Related work](PriorArt.zh.md)
 
-论文定理 1 给出任意整数进制下的计数规律。定理 7 证明十进制 [OEIS A383592](https://oeis.org/A383592) 的观察，并给出所有解的充要条件。第 7 节另有可手算复核的十进制证明。[首份公开证明和 Lean 源码](https://github.com/sefvcf/a383592-substring-divisibility/tree/dd67631499de0121749c18623dd19d9b9d038d33)。
+论文定理 1 给出任意整数进制下的计数规律。定理 7 证明十进制 [OEIS A383592](https://oeis.org/A383592) 的观察，并给出所有解的充要条件。第 7 节另有可手算复核的十进制证明。[本仓库的初始提交（证明和 Lean 源码）](https://github.com/sefvcf/a383592-substring-divisibility/tree/dd67631499de0121749c18623dd19d9b9d038d33)。
 
 Let $B\ge 2$ be an integer. Count a positive integer $N$ if every contiguous block of its base-$B$ expansion with positive value divides $N$. Let $C_B(n)$ count such integers with exactly $n$ digits, with no restriction on the number of nonzero digits.
 
@@ -42,7 +42,14 @@ The script rebuilds four modules in an empty temporary directory with `--trust=0
 
 Names in this table are relative to `A383592`. For the original observation alone, `lean --trust=0 A383592.lean` is sufficient.
 
-Optional numerical checks use `python crosscheck.py`, which reads [Sigrist's table](https://oeis.org/A383592/b383592.txt) online, or `python crosscheck.py b383592.txt` with a local copy. See [the finite checks](Crosscheck.txt). No external table is used by Lean.
+### Reproduce the tables and counts
+
+- `python crosscheck.py` downloads [Sigrist's table](https://oeis.org/A383592/b383592.txt). Use `python crosscheck.py b383592.txt` for an already saved copy. The [reference log](Crosscheck.txt) uses the 10,314-row snapshot.
+- `python crosscheck.py --offline` regenerates the table and compares the resulting bytes against the stored SHA-256 of that snapshot. It then performs the direct finite checks without connecting to OEIS.
+- `python count.py 10 5 7 1000` prints the two polynomials in equation (5) and the counts 59, 90 and 15,486. `python count.py 6` also recovers the exceptional core 523 and its minimum of five trailing zeros.
+- `python count.py --self-test` checks the numerical implementation against 787,241 direct tests by integer arithmetic in bases 2 through 30, including the tables of decimal and base-six counts. The two scripts have overlapping test ranges.
+
+The [counting script](count.py) implements the finite procedure in Sections 3 and 5. Its running time can grow rapidly with the base. Neither Python script nor the OEIS table is an input to the Lean proof.
 
 The generating function in Corollary 4, the one-step interpretation, and the algorithm for recovering cores are deductions in the paper. See Section 9 for the precise scope of the Lean declarations.
 
