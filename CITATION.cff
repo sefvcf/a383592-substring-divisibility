@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and, when relevant, the exact revision of the Lean sources."
+title: "Counting integers divisible by every positive substring in a fixed base"
+authors:
+  - family-names: Pan
+    given-names: Duowen
+repository-code: "https://github.com/sefvcf/a383592-substring-divisibility"
+url: "https://github.com/sefvcf/a383592-substring-divisibility/blob/main/A383592.pdf"
+date-released: "2026-12-26"
+keywords:
+  - A383592
+  - combinatorial number theory
+  - digital expansions
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Counting integers divisible by every positive substring in a fixed base"
+  authors:
+    - family-names: Pan
+      given-names: Duowen
+  year: 2026
+  month: 12
+  notes: "Preprint with Lean 4 formalization"
+  url: "https://github.com/sefvcf/a383592-substring-divisibility/blob/main/A383592.pdf"

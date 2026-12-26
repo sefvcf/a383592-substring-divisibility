@@ -1,0 +1,4 @@
+*.lean -text
+*.pdf binary
+*.typ text eol=lf
+*.cff text eol=lf

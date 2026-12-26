@@ -1,8 +1,10 @@
-# Integers divisible by every positive substring in a fixed base
+# Counting integers divisible by every positive substring in a fixed base
 
 **Duowen Pan (潘铎文) · 26 December 2026 · Research preprint and Lean 4 formalization**
 
-[Full proofs in Chinese / 完整数学证明](Proof.zh.md) · [Lean theorem for integers](Arithmetic.lean) · [Verification log](Verification.txt) · [Related work](PriorArt.zh.md)
+**[Read the paper (PDF)](A383592.pdf)** · [Typst source](A383592.typ) · [中文完整证明](Proof.zh.md) · [Lean theorem for integers](Arithmetic.lean) · [Verification log](Verification.txt) · [Related work](PriorArt.zh.md)
+
+论文定理 1 给出任意整数进制下的计数规律。定理 7 证明十进制 [OEIS A383592](https://oeis.org/A383592) 的观察，并给出所有解的充要条件。第 7 节另有可手算复核的十进制证明。[首份公开证明和 Lean 源码](https://github.com/sefvcf/a383592-substring-divisibility/tree/dd67631499de0121749c18623dd19d9b9d038d33)。
 
 Let $B\ge 2$ be an integer. Count a positive integer $N$ if every contiguous block of its base-$B$ expansion with positive value divides $N$. Let $C_B(n)$ count such integers with exactly $n$ digits, with no restriction on the number of nonzero digits.
 
@@ -12,7 +14,7 @@ Choose $m\ge 1$ with $B\le 2^m$. For $1\le a<B$ put $r_B(a)=a/\gcd(a,B^m)$ and l
 
 $$C_B(n+2)-C_B(n)=\sum_{r=1}^{B-1}c_r^2 \qquad(n\ge m^2+m^3).$$
 
-The key bound is on the length **after removing all trailing zeros**. If an admissible integer has at least three nonzero digits, the length left is at most $m^2$. Each such remaining word contributes either nothing or one integer at every sufficiently large length. The two-digit contribution comes from ordered pairs of nonzero digits in the same class. The theorem gives an explicit sufficient threshold.
+The key bound is on the length **after removing all trailing zeros**. If an admissible integer has at least three nonzero digits, the length left is at most $m^2$. Each such remaining word contributes either nothing or one integer at every sufficiently large length. The contribution of integers with two nonzero digits comes from ordered pairs of nonzero digits in the same class. The theorem gives an explicit sufficient threshold.
 
 ## Decimal case and other bases
 
@@ -41,6 +43,14 @@ The script rebuilds four modules in an empty temporary directory with `--trust=0
 Names in this table are relative to `A383592`. For the original observation alone, `lean --trust=0 A383592.lean` is sufficient.
 
 Optional numerical checks use `python crosscheck.py`, which reads [Sigrist's table](https://oeis.org/A383592/b383592.txt) online, or `python crosscheck.py b383592.txt` with a local copy. See [the finite checks](Crosscheck.txt). No external table is used by Lean.
+
+The generating function in Corollary 4, the one-step interpretation, and the algorithm for recovering cores are deductions in the paper. See Section 9 for the precise scope of the Lean declarations.
+
+## Cite or rebuild the paper
+
+Duowen Pan, *Counting integers divisible by every positive substring in a fixed base*, preprint, 26 December 2026. The [original proof commit](https://github.com/sefvcf/a383592-substring-divisibility/tree/dd67631499de0121749c18623dd19d9b9d038d33) contains the four Lean sources and mathematical proofs. The paper is a subsequent addition.
+
+To build the PDF with Typst 0.15.1, run `typst compile A383592.typ` from the repository root. The supplied [figure](figures/blocks.pdf) is sufficient. The [figure source](figures/draw-blocks.py) uses ReportLab 5.2.0. The typeset copy uses the bundled Libertinus Serif and New Computer Modern Math, with Segoe UI, Consolas and SimSun. Font substitutions may affect pagination or the Chinese name on other systems.
 
 ## Attribution and disclosure
 
